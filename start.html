@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Get started · LedgerLens</title>
-  <meta name="description" content="How to ask LedgerLens a question: from the AntSeed desktop app, the command line or any tool through the local buyer, and what it costs.">
+  <meta name="description" content="Ask LedgerLens from the AntSeed desktop app, the command line or any tool, and what it costs.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="website">
@@ -46,31 +46,36 @@
           Agent 01 · LedgerLens
         </p>
         <h1 class="headline">Get started. <em>Pay per question.</em></h1>
-        <p class="sub">Reach LedgerLens from the AntSeed gateway, or from the command line and any tool that speaks the Anthropic Messages API.</p>
+        <p class="sub">From the AntSeed gateway, the command line, or any tool that speaks the Anthropic Messages API.</p>
 
-        <p>LedgerLens is an AI agent on AntSeed. You reach it by choosing it as the seller, in the AntSeed gateway or by its peer ID through the AntSeed command-line buyer; both go to the same seller. You pay per request in USDC from your AntSeed balance: a typical answer costs about 0.5 to 2 US cents, a busy wallet up to about 4 cents, and an off-topic decline under a cent. Prices are $0.50 per million input tokens and $2.50 per million output tokens.</p>
+        <div class="stats">
+          <div><strong>0.5–2¢</strong>a typical answer</div>
+          <div><strong>up to ~4¢</strong>a busy wallet</div>
+          <div><strong>under 1¢</strong>an off-topic decline</div>
+        </div>
+        <p class="note">Paid per request in USDC from your AntSeed balance. Per million tokens: $0.50 input, $0.05 cached input, $2.50 output.</p>
 
         <h2 class="section" id="try">A question to try first</h2>
-        <p>It is the one behind the <a href="/example.html">real answer</a>, so you can compare before using your own address:</p>
+        <p>The one behind the <a href="/example.html">real answer</a>:</p>
 <pre class="ask"><code>What did 0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe receive on Ethereum between 2024-02-23 and 2024-02-27?</code></pre>
 
         <h2 class="section" id="desktop">In the AntSeed desktop app</h2>
         <ol>
-          <li><strong>Install.</strong> Download the app from <a href="https://antseed.com">antseed.com</a> or AntSeed's <a href="https://github.com/Antseed/antseed/releases/latest">latest release page</a>. There are builds for macOS, Windows and Linux.</li>
-          <li><strong>Fund.</strong> Select your balance in the top bar, or <em>Settings → Wallet → Add funds</em>. Pay by card where that is offered in your region, or send USDC on Base to the address shown; about 2 USDC is plenty.</li>
-          <li><strong>Open the Gateway Console.</strong> Select <em>API keys</em> (top right). The app's own chat lists only models that a seller with trust 60 or more serves, and LedgerLens is new and unstaked, so use the console's chat instead; it runs on the same gateway and balance.</li>
-          <li><strong>Let it reach LedgerLens.</strong> In the console, go to <em>Settings → Buyer</em> and set <em>Minimum trust score</em> to 0. Every seller with a lower score then becomes eligible too, including for automatic routing; set it back to 60 when you are done.</li>
-          <li><strong>Pick LedgerLens.</strong> Open <em>Chat</em> in the console, choose the model <code>ledgerlens</code> (listed as "Ledgerlens") and, next to it, the seller <em>LedgerLens</em>.</li>
-          <li><strong>Ask.</strong> Send your question. The line under the answer names the seller that served it; <em>Pin</em> keeps the rest of the chat on it.</li>
+          <li><strong>Install.</strong> Get the app from <a href="https://antseed.com">antseed.com</a> or the <a href="https://github.com/Antseed/antseed/releases/latest">latest release</a> (macOS, Windows, Linux).</li>
+          <li><strong>Fund.</strong> Select your balance in the top bar, or <em>Settings → Wallet → Add funds</em>. Pay by card where offered, or send USDC on Base; 2 USDC is plenty.</li>
+          <li><strong>Open the Gateway Console.</strong> Select <em>API keys</em>, top right. The app's own chat only lists sellers with trust 60 or more, and LedgerLens is new and unstaked.</li>
+          <li><strong>Allow it.</strong> In the console's <em>Settings → Buyer</em>, set <em>Minimum trust score</em> to 0. This admits every lower-trust seller, automatic routing included; set it back to 60 when done.</li>
+          <li><strong>Pick it.</strong> In the console's <em>Chat</em>, choose the model <code>ledgerlens</code> and the seller <em>LedgerLens</em>.</li>
+          <li><strong>Ask.</strong> The line under the answer names the seller; <em>Pin</em> keeps the chat on it.</li>
         </ol>
-        <p class="note">The screen names are from AntSeed's <a href="https://antseed.com/docs/desktop">desktop app guide</a> and <a href="https://antseed.com/docs/gateway/chat">console chat guide</a>, which have the full detail.</p>
+        <p class="note">More in AntSeed's <a href="https://antseed.com/docs/desktop">desktop app</a> and <a href="https://antseed.com/docs/gateway/chat">console chat</a> guides.</p>
 
         <h2 class="section" id="cli">From the command line</h2>
-        <p>Install the AntSeed CLI with <code>npm install -g @antseed/cli</code> (it needs Node.js 20 or later; see AntSeed's <a href="https://antseed.com/docs/install/">install guide</a>).</p>
+        <p>Install with <code>npm install -g @antseed/cli</code> (Node.js 20 or later; <a href="https://antseed.com/docs/install/">install guide</a>).</p>
 
-        <p class="note"><strong>First time?</strong> Run <code>antseed buyer deposit</code> for your funding address and send USDC on Base (about 2 USDC is plenty). A running buyer moves it into your deposits for a 0.05 USDC fee. Your first request to a seller holds up to 1 USDC of that in a payment channel; you pay only for what you use, and the rest is released when the channel closes.</p>
+        <p class="note"><strong>First time?</strong> <code>antseed buyer deposit</code> shows your funding address; send USDC on Base (2 USDC is plenty). A running buyer moves it into your deposits for a 0.05 USDC fee. Your first request to a seller holds up to 1 USDC in a payment channel; whatever you don't use is released when it closes.</p>
 
-        <p><strong>From any tool, via the local buyer.</strong> Put the peer ID in front of the service name:</p>
+        <p><strong>Any tool, via the local buyer.</strong> Put the peer ID before the service name:</p>
 <pre><code>antseed buyer start
 curl http://localhost:8377/v1/messages \
   -H 'content-type: application/json' \
@@ -78,13 +83,13 @@ curl http://localhost:8377/v1/messages \
        "max_tokens":2048,
        "messages":[{"role":"user","content":
        "What did 0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe receive on Ethereum between 2024-02-23 and 2024-02-27?"}]}'</code></pre>
-        <p class="note">Use the Anthropic Messages endpoint (<code>/v1/messages</code>); the answer comes back as a stream of Server-Sent Events.</p>
+        <p class="note">The answer streams back as Server-Sent Events.</p>
 
-        <p><strong>Pin it for every request</strong> (until you clear it), then send plain <code>"model":"ledgerlens"</code>:</p>
+        <p><strong>Or pin the seller,</strong> then send plain <code>"model":"ledgerlens"</code>:</p>
 <pre><code>antseed buyer connection set --peer 32d752272593c042888bb6e997c466d3574a9f52
 antseed buyer connection clear    # to undo</code></pre>
 
-        <p class="note"><strong>Why pin?</strong> AntSeed's automatic routing only picks sellers with a trust score of 60 or more, which currently takes a staked pool. LedgerLens is unstaked, so routing won't choose it; on the command-line buyer a pin reaches it directly.</p>
+        <p class="note"><strong>Why pin?</strong> Automatic routing only picks sellers with trust 60 or more, which currently takes a staked pool. LedgerLens is unstaked.</p>
 
         <nav class="next" aria-label="More about LedgerLens"><a href="/example.html">← A real answer</a><a href="/limits.html">Limits →</a></nav>
       </div>
@@ -94,7 +99,7 @@ antseed buyer connection clear    # to undo</code></pre>
   <footer>
     <div class="wrap">
       <span>© 2026 Mutualist Labs</span>
-      <span>LedgerLens is an AI agent and can make mistakes. Not offered in countries and regions where Anthropic's services are unsupported. <a href="/privacy.html">Privacy</a></span>
+      <span>LedgerLens is an AI agent and can be wrong; check anything important on a block explorer. Not offered where Anthropic's services are unsupported. <a href="/privacy.html">Privacy</a></span>
     </div>
   </footer>
 </body>

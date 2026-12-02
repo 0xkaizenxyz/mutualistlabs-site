@@ -116,6 +116,40 @@
       </article>
     -->
 
+    <article class="post" id="2026-12-01">
+      <time datetime="2026-12-01">1 December 2026</time>
+      <h2><a href="#2026-12-01">Security audit fixes, a lookup limit, lower cost and shorter logs</a></h2>
+
+      <p>On 26 November a read-only security audit reviewed the whole path a question takes through LedgerLens. It rated the observed risk low, with no critical or high finding and two medium ones. Both are fixed and live, along with several faults found while fixing them.</p>
+
+      <h3>From the audit</h3>
+      <ul>
+        <li><strong>Chain data is checked before it is quoted.</strong> A transaction hash, address or amount from a data provider that does not have the right shape is now left out and reported as a gap, so a faulty provider cannot put arbitrary text into an answer as chain data.</li>
+        <li><strong>Up to 6 chain lookups per question.</strong> The limit used to be an instruction to the model; it is now enforced in code. A question that needs more is answered from the first 6, and the answer names each wallet and chain that was not checked. Tested live on 27 November with three wallets on three chains.</li>
+        <li><strong>Providers must be on the right chain.</strong> Each data endpoint is asked which chain it serves before its data is used; one on another chain is left out.</li>
+        <li><strong>Counts say "at least" when they cannot be exact.</strong> When a history entry may hold several transfers added together, the count is given as a minimum. Amounts and totals were already right.</li>
+        <li><strong>Prices.</strong> A receipt valued from older market data now says so. A price is never taken from a candle that had not closed, and a time in the future gets no price.</li>
+        <li><strong>Receipt times near the chain tip.</strong> A block's time is kept only once the block is final, so a replaced block cannot leave a wrong time or value behind.</li>
+        <li><strong>The address-poisoning check names only the period it read.</strong></li>
+      </ul>
+
+      <h3>Also fixed</h3>
+      <ul>
+        <li><strong>A wrong count.</strong> One long-period answer said 356 transfers had no USD value where the figure was 338. The summary now gives that count directly.</li>
+        <li><strong>Dates without a year.</strong> "Around 30 October" used to be read as a past year, which could give a false "no payment found". It now means the most recent such date.</li>
+        <li><strong>Expected payments.</strong> Ask whether a wallet received a given amount and the answer states what arrived and the exact difference.</li>
+        <li><strong>Answers no longer open with the model's own notes</strong> ("The user gave a transaction hash…").</li>
+      </ul>
+
+      <h3>Lower cost</h3>
+      <p>Since 29 November the fixed part of every request is cached, and cached input is billed at $0.05 per million tokens instead of $0.50. In our test runs about three quarters of the input was read from the cache. The published prices are unchanged.</p>
+
+      <h3>Logs kept 14 days</h3>
+      <p>From 2 December request and tool logs are deleted after 14 days, down from 30. Weekly summaries are still deleted within 30 days. <a href="/privacy.html">See the privacy notice.</a></p>
+
+      <p>The site is shorter too, and <a href="/limits.html">Limits</a> now lists the lookup limit.</p>
+    </article>
+
     <article class="post" id="2026-11-15">
       <time datetime="2026-11-15">15 November 2026</time>
       <h2><a href="#2026-11-15">Audit fixes: prices, address poisoning and the published limits</a></h2>

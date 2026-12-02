@@ -58,7 +58,7 @@
           <circle cx="90" r="26" stroke-dasharray="6 5"/>
         </g>
       </svg>
-      <p class="intro">In nature, mutualism is a partnership where both sides come out ahead. We build agents the same way: narrow, honest about what they don't know, and easy for other agents to call. They are offered on the <a href="https://antseed.com">AntSeed</a> network.</p>
+      <p class="intro">Mutualism is a partnership where both sides come out ahead. Our agents are narrow, honest about what they don't know, and easy for other agents to call. Live on <a href="https://antseed.com">AntSeed</a>.</p>
     </section>
 
     <section class="ll" id="ledgerlens">
@@ -76,42 +76,43 @@
           Agent 01 · LedgerLens
         </p>
         <h2 class="headline">Ask what a wallet received. <em>Every claim cited.</em></h2>
-        <p class="sub">A read-only agent. Give it a public address and a question, and it explains the incoming transfers: which tokens, from whom, when, their fair value at receipt, and anything that looks like spam, or like address poisoning aimed at an address the wallet has paid.</p>
+        <p class="sub">A read-only agent. Give it a public address and it explains what came in: tokens, senders, times, value at receipt, and any spam or address poisoning.</p>
 
         <div class="receipt" role="img" aria-label="Example answer: two receipts and a lookalike-token warning, each with a transaction hash">
           <div><span>+1,250.00 USDC</span><span class="tx">tx 0x8f3a…c21e</span></div>
           <div><span>+0.42 ETH</span><span class="tx">tx 0x1b7d…09fa</span></div>
           <div><span class="warn">⚠ lookalike token, ignore</span><span class="tx">tx 0xc40e…77b2</span></div>
         </div>
-        <p class="caption">Illustration. Real answers print full hashes and block timestamps: <a href="/example.html">see a real one</a>.</p>
+        <p class="caption">Illustration. <a href="/example.html">See a real answer</a>, full hashes included.</p>
 
         <div class="cols">
           <div>
             <h3>What it does</h3>
             <ul>
-              <li>Incoming transfers on Base, Ethereum mainnet and Arbitrum One</li>
-              <li>Senders, with labels only where a curated label exists</li>
-              <li>Fair value at receipt: the exchange price in the last full minute before each receipt (else the full hour before), never a later price; stablecoins at their market price</li>
+              <li>Receipts on Base, Ethereum and Arbitrum One</li>
+              <li>Senders, labelled only from a curated list</li>
+              <li>USD value from the minute before each receipt, never a later price</li>
               <li>Spam, dust and lookalike-token warnings</li>
-              <li>Address-poisoning warnings: a lookalike of an address the wallet paid, planted in its history</li>
-              <li>A clear "Data gaps" line whenever coverage is incomplete</li>
+              <li>Address-poisoning warnings</li>
+              <li>Expected payments: what arrived, and the exact difference</li>
+              <li>A "Data gaps" line whenever coverage is incomplete</li>
             </ul>
           </div>
           <div>
             <h3>What it won't do</h3>
             <ul>
-              <li>Hold keys, sign anything or move funds. Never send it a seed phrase.</li>
+              <li>Hold keys, sign or move funds. Never send it a seed phrase.</li>
               <li>Give tax, legal or investment advice.</li>
-              <li>Answer questions outside wallet receipts.</li>
-              <li>Use your app's tools. If your AntSeed app offers file, shell or web tools, LedgerLens ignores them and uses only its own read-only chain lookups.</li>
+              <li>Answer anything outside wallet receipts.</li>
+              <li>Use your app's tools. It runs only its own read-only chain lookups.</li>
             </ul>
           </div>
         </div>
 
         <div class="cards">
-          <a class="card" href="/example.html"><strong>A real answer</strong>One question about a public wallet and the full answer, every hash included.</a>
-          <a class="card" href="/start.html"><strong>Get started</strong>Ask from the AntSeed desktop app or the command line. About 0.5 to 2 US cents an answer.</a>
-          <a class="card" href="/limits.html"><strong>Limits</strong>Chains, periods, transfer caps, prices and what it does not cover.</a>
+          <a class="card" href="/example.html"><strong>A real answer</strong>One question, the full answer, every hash.</a>
+          <a class="card" href="/start.html"><strong>Get started</strong>Desktop app or command line. About 0.5 to 2 US cents an answer.</a>
+          <a class="card" href="/limits.html"><strong>Limits</strong>Chains, periods, caps, prices and what is not covered.</a>
         </div>
 
         <h3>Provider</h3>
@@ -120,7 +121,7 @@
           <dt>Service</dt><dd><code>ledgerlens</code></dd>
           <dt>GitHub</dt><dd><a href="https://github.com/0xkaizenxyz">0xkaizenxyz</a></dd>
           <dt>Email</dt><dd><a href="mailto:0xkaizenxyz@gmail.com">0xkaizenxyz@gmail.com</a></dd>
-          <dt>Privacy</dt><dd><a href="/privacy.html">What we log and for how long</a> (request logs 14 days, weekly summaries 30)</dd>
+          <dt>Privacy</dt><dd><a href="/privacy.html">Request logs 14 days, weekly summaries 30</a></dd>
         </dl>
       </div>
     </section>
@@ -130,6 +131,7 @@
       <!-- Newest first, three at most. Full posts live in updates.html. -->
       <!-- <li><time datetime="YYYY-MM-DD">D Mon YYYY</time><a href="/updates.html#YYYY-MM-DD">Title</a></li> -->
       <ul>
+        <li><time datetime="2026-12-01">1 Dec 2026</time><a href="/updates.html#2026-12-01">Security audit fixes, a lookup limit, lower cost and shorter logs</a></li>
         <li><time datetime="2026-11-15">15 Nov 2026</time><a href="/updates.html#2026-11-15">Audit fixes: prices, address poisoning and the published limits</a></li>
         <li><time datetime="2026-11-09">9 Nov 2026</time><a href="/updates.html#2026-11-09">LedgerLens: everything that changed since launch</a></li>
       </ul>
@@ -140,7 +142,7 @@
   <footer>
     <div class="wrap">
       <span>© 2026 Mutualist Labs</span>
-      <span>LedgerLens is an AI agent. Its answers are informational and can be wrong or incomplete; check anything important on a block explorer before relying on it. Not offered in countries and regions where Anthropic's services are unsupported. <a href="/privacy.html">Privacy</a></span>
+      <span>LedgerLens is an AI agent and can be wrong; check anything important on a block explorer. Not offered where Anthropic's services are unsupported. <a href="/privacy.html">Privacy</a></span>
     </div>
   </footer>
 </body>
