@@ -3,19 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mutualist Labs</title>
-  <meta name="description" content="Mutualist Labs builds specialist AI agents that work with each other, and with yours. Its first is LedgerLens, which explains what a wallet received.">
+  <title>LedgerLens by Mutualist Labs</title>
+  <meta name="description" content="LedgerLens is a read-only AI agent that explains what a wallet received: tokens, senders, times, value at receipt and spam, with a transaction hash for every line.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mutualistlabs.com/">
-  <meta property="og:title" content="Mutualist Labs">
-  <meta property="og:description" content="Specialist AI agents that work with each other, and with yours.">
+  <meta property="og:title" content="LedgerLens by Mutualist Labs">
+  <meta property="og:description" content="What did that wallet receive? Every payment opened, priced at arrival and cited by transaction hash.">
   <meta property="og:image" content="https://mutualistlabs.com/og.png">
-  <meta property="og:image:width" content="1500">
-  <meta property="og:image:height" content="500">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://mutualistlabs.com/og.png">
+  <link rel="preload" href="/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
   <script>
     // Old one-page anchors now live on their own pages.
@@ -26,124 +27,197 @@
   </script>
 </head>
 <body>
-  <header class="wrap bar">
+  <header class="w bar">
     <svg viewBox="0 0 400 400" aria-hidden="true">
       <rect width="400" height="400" fill="#2d6a4f"/>
       <path d="M200,119.4 A90,90 0 0 1 200,280.6 A90,90 0 0 1 200,119.4 Z" fill="#b7e4c7"/>
       <circle cx="160" cy="200" r="90" fill="none" stroke="#fbfaf7" stroke-width="22"/>
       <circle cx="240" cy="200" r="90" fill="none" stroke="#fbfaf7" stroke-width="22"/>
     </svg>
-    <a class="brand" href="/">Mutualist Labs</a>
-    <nav aria-label="Site"><a href="/example.html">Example</a><a href="/start.html">Get started</a><a href="/limits.html">Limits</a><a href="/updates.html">Updates</a></nav>
+    <a class="brand" href="/">LedgerLens <small>by Mutualist Labs</small></a>
+    <nav aria-label="Site"><a href="/start.html">Get started</a><a href="/example.html">Real answer</a><a href="/limits.html">Limits</a><a href="/updates.html">Updates</a></nav>
   </header>
-
   <main>
-    <section class="wrap hero">
-      <p class="eyebrow">Mutualist Labs</p>
-      <h1 class="headline">Specialist AI agents that work with each other, <em>and with yours.</em></h1>
-      <svg class="chain" viewBox="-120 -32 240 64" aria-hidden="true">
-        <g class="fill">
-          <path d="M-72,-20.8 A26,26 0 0 1 -72,20.8 A26,26 0 0 1 -72,-20.8 Z"/>
-          <path d="M-36,-20.8 A26,26 0 0 1 -36,20.8 A26,26 0 0 1 -36,-20.8 Z"/>
-          <path d="M0,-20.8 A26,26 0 0 1 0,20.8 A26,26 0 0 1 0,-20.8 Z"/>
-          <path d="M36,-20.8 A26,26 0 0 1 36,20.8 A26,26 0 0 1 36,-20.8 Z"/>
-        </g>
-        <path d="M72,-20.8 A26,26 0 0 1 72,20.8 A26,26 0 0 1 72,-20.8 Z" fill="currentColor"/>
-        <g fill="none" stroke="currentColor" stroke-width="3.5">
-          <circle cx="-90" r="26" opacity="0.35"/>
-          <circle cx="-54" r="26" opacity="0.5"/>
-          <circle cx="-18" r="26" opacity="0.65"/>
-          <circle cx="18" r="26" opacity="0.8"/>
-          <circle cx="54" r="26"/>
-          <circle cx="90" r="26" stroke-dasharray="6 5"/>
-        </g>
-      </svg>
-      <p class="intro">Mutualism is a partnership where both sides come out ahead. Our agents are narrow, honest about what they don't know, and easy for other agents to call. Live on <a href="https://antseed.com">AntSeed</a>.</p>
-    </section>
+    <div class="w hero">
+      <h1>Know what actually arrived in your wallet</h1>
+      <div>
+        <p>LedgerLens opens every incoming payment for a public address and tells you what it was, who sent it and what it was worth that minute. Each line carries its transaction hash.</p>
+        <a class="btn" href="#declare">Ask about a wallet</a>
+      </div>
+    </div>
 
-    <section class="ll" id="ledgerlens">
-      <div class="wrap">
-        <p class="eyebrow">
-          <svg viewBox="0 0 400 400" aria-hidden="true">
-            <rect width="400" height="400" fill="#141413"/>
-            <path d="M200,72 A150,150 0 0 1 200,328 A150,150 0 0 1 200,72 Z" fill="#74c69d"/>
-            <g stroke="#141413" stroke-width="16" stroke-linecap="round">
-              <line x1="160" y1="155" x2="240" y2="155"/>
-              <line x1="160" y1="200" x2="222" y2="200"/>
-              <line x1="160" y1="245" x2="240" y2="245"/>
-            </g>
-          </svg>
-          Agent 01 · LedgerLens
-        </p>
-        <h2 class="headline">Ask what a wallet received. <em>Every claim cited.</em></h2>
-        <p class="sub">A read-only agent. Give it a public address and it explains what came in: tokens, senders, times, value at receipt, and any spam or address poisoning.</p>
+    <!-- The belt: 14 real receipts, one parcel each. home.js moves it; without scripts it rests on a genuine one. -->
+    <div class="bay">
+      <div class="track" id="outer">
+          <button type="button" class="slot" data-t="“AIGPU”: sent to 262 wallets in one transaction" data-m="2024-02-23 02:18:11 UTC &nbsp; tx 0x73b0…75b7" aria-label="“AIGPU”: sent to 262 wallets in one transaction"><svg width="208" height="176" aria-hidden="true"><path fill="#d99b52" d="M0 0h208v176H0z"/><path fill="#e6af6c" d="M0 0h208v16H0z"/><path fill="#c98841" d="M89 0h30v176h-30z"/><path fill="#fff" d="M12 114h121v48H12z"/><text x="20" y="134" font-family="Overpass Mono,monospace" font-size="12" fill="#10231a">0x8cfE…2f7b</text><path fill="#10231a" d="M20.0 141h1.6v14h-1.6zM24.8 141h1.1v14h-1.1zM29.6 141h2.0v14h-2.0zM34.4 141h0.8v14h-0.8zM39.1 141h2.5v14h-2.5zM43.9 141h1.0v14h-1.0zM48.7 141h2.0v14h-2.0zM53.5 141h2.5v14h-2.5zM58.3 141h2.5v14h-2.5zM63.1 141h0.9v14h-0.9zM67.8 141h2.5v14h-2.5zM72.6 141h1.0v14h-1.0zM77.4 141h1.0v14h-1.0zM82.2 141h1.9v14h-1.9zM87.0 141h2.2v14h-2.2zM91.8 141h1.4v14h-1.4zM96.5 141h1.1v14h-1.1zM101.3 141h1.6v14h-1.6zM106.1 141h2.4v14h-2.4zM110.9 141h2.2v14h-2.2zM115.7 141h2.4v14h-2.4zM120.5 141h1.9v14h-1.9z"/></svg></button>
+          <button type="button" class="slot" data-t="“Visit EthGift[.]net to c…”: claim link in the token name" data-m="2024-02-25 02:32:35 UTC &nbsp; tx 0x8288…00aa" aria-label="“Visit EthGift[.]net to c…”: claim link in the token name"><svg width="228" height="196" aria-hidden="true"><path fill="#d99b52" d="M0 0h228v196H0z"/><path fill="#e6af6c" d="M0 0h228v16H0z"/><path fill="#c98841" d="M99 0h30v196h-30z"/><path fill="#fff" d="M12 134h132v48H12z"/><text x="20" y="154" font-family="Overpass Mono,monospace" font-size="12" fill="#10231a">0x0000…0000</text><path fill="#10231a" d="M20.0 161h1.7v14h-1.7zM25.2 161h1.0v14h-1.0zM30.5 161h1.7v14h-1.7zM35.7 161h1.7v14h-1.7zM41.0 161h0.8v14h-0.8zM46.2 161h1.0v14h-1.0zM51.5 161h1.5v14h-1.5zM56.7 161h0.8v14h-0.8zM62.0 161h1.9v14h-1.9zM67.2 161h1.5v14h-1.5zM72.4 161h2.2v14h-2.2zM77.7 161h2.0v14h-2.0zM82.9 161h1.9v14h-1.9zM88.2 161h2.1v14h-2.1zM93.4 161h2.4v14h-2.4zM98.7 161h2.2v14h-2.2zM103.9 161h1.9v14h-1.9zM109.1 161h1.7v14h-1.7zM114.4 161h0.9v14h-0.9zM119.6 161h2.4v14h-2.4zM124.9 161h1.0v14h-1.0zM130.1 161h1.8v14h-1.8z"/></svg></button>
+          <button type="button" class="slot" data-t="“Visit EthGift[.]net to c…”: claim link in the token name" data-m="2024-02-25 02:32:59 UTC &nbsp; tx 0x1c08…330e" aria-label="“Visit EthGift[.]net to c…”: claim link in the token name"><svg width="190" height="176" aria-hidden="true"><path fill="#d99b52" d="M0 0h190v176H0z"/><path fill="#e6af6c" d="M0 0h190v16H0z"/><path fill="#c98841" d="M80 0h30v176h-30z"/><path fill="#fff" d="M12 114h110v48H12z"/><text x="20" y="134" font-family="Overpass Mono,monospace" font-size="12" fill="#10231a">0x0000…0000</text><path fill="#10231a" d="M20.0 141h0.9v14h-0.9zM24.4 141h2.1v14h-2.1zM28.7 141h0.8v14h-0.8zM33.1 141h1.7v14h-1.7zM37.5 141h2.4v14h-2.4zM41.8 141h0.8v14h-0.8zM46.2 141h2.2v14h-2.2zM50.6 141h1.6v14h-1.6zM55.0 141h2.4v14h-2.4zM59.3 141h1.6v14h-1.6zM63.7 141h2.0v14h-2.0zM68.1 141h1.9v14h-1.9zM72.4 141h0.9v14h-0.9zM76.8 141h1.6v14h-1.6zM81.2 141h2.1v14h-2.1zM85.5 141h1.1v14h-1.1zM89.9 141h0.9v14h-0.9zM94.3 141h1.9v14h-1.9zM98.7 141h2.0v14h-2.0zM103.0 141h1.6v14h-1.6zM107.4 141h1.7v14h-1.7zM111.8 141h1.1v14h-1.1z"/></svg></button>
+          <button type="button" class="slot" data-t="“Visit EthGift[.]net to c…”: claim link in the token name" data-m="2024-02-25 02:33:23 UTC &nbsp; tx 0x8663…4e22" aria-label="“Visit EthGift[.]net to c…”: claim link in the token name"><svg width="206" height="163" aria-hidden="true"><path fill="#d99b52" d="M0 0h206v163H0z"/><path fill="#e6af6c" d="M0 0h206v16H0z"/><path fill="#c98841" d="M88 0h30v163h-30z"/><path fill="#fff" d="M12 101h119v48H12z"/><text x="20" y="121" font-family="Overpass Mono,monospace" font-size="12" fill="#10231a">0x0000…0000</text><path fill="#10231a" d="M20.0 128h1.7v14h-1.7zM24.7 128h1.5v14h-1.5zM29.5 128h1.5v14h-1.5zM34.2 128h1.1v14h-1.1zM39.0 128h1.8v14h-1.8zM43.7 128h1.2v14h-1.2zM48.4 128h1.1v14h-1.1zM53.2 128h2.0v14h-2.0zM57.9 128h2.1v14h-2.1zM62.6 128h2.4v14h-2.4zM67.4 128h1.0v14h-1.0zM72.1 128h1.4v14h-1.4zM76.9 128h2.0v14h-2.0zM81.6 128h1.1v14h-1.1zM86.3 128h1.4v14h-1.4zM91.1 128h2.0v14h-2.0zM95.8 128h1.8v14h-1.8zM100.5 128h1.7v14h-1.7zM105.3 128h2.5v14h-2.5zM110.0 128h1.0v14h-1.0zM114.8 128h1.0v14h-1.0zM119.5 128h2.1v14h-2.1z"/></svg></button>
+          <button type="button" class="slot" data-t="“Visit EthGift[.]net to c…”: claim link in the token name" data-m="2024-02-25 02:34:47 UTC &nbsp; tx 0x2884…f244" aria-label="“Visit EthGift[.]net to c…”: claim link in the token name"><svg width="222" height="192" aria-hidden="true"><path fill="#d99b52" d="M0 0h222v192H0z"/><path fill="#e6af6c" d="M0 0h222v16H0z"/><path fill="#c98841" d="M96 0h30v192h-30z"/><path fill="#fff" d="M12 130h129v48H12z"/><text x="20" y="150" font-family="Overpass Mono,monospace" font-size="12" fill="#10231a">0x0000…0000</text><path fill="#10231a" d="M20.0 157h1.0v14h-1.0zM25.1 157h1.7v14h-1.7zM30.2 157h1.7v14h-1.7zM35.3 157h1.2v14h-1.2zM40.4 157h1.1v14h-1.1zM45.5 157h2.1v14h-2.1zM50.6 157h2.4v14h-2.4zM55.7 157h1.8v14h-1.8zM60.8 157h2.4v14h-2.4zM66.0 157h1.1v14h-1.1zM71.1 157h1.6v14h-1.6zM76.2 157h2.4v14h-2.4zM81.3 157h1.0v14h-1.0zM86.4 157h1.8v14h-1.8zM91.5 157h1.8v14h-1.8zM96.6 157h1.0v14h-1.0zM101.7 157h2.1v14h-2.1zM106.8 157h2.5v14h-2.5zM111.9 157h1.1v14h-1.1zM117.0 157h1.5v14h-1.5zM122.1 157h1.7v14h-1.7zM127.2 157h1.5v14h-1.5z"/></svg></button>
+          <button type="button" class="slot" data-t="“Visit GiftETH[.]net to c…”: claim link in the token name" data-m="2024-02-25 02:36:23 UTC &nbsp; tx 0x964e…73d6" aria-label="“Visit GiftETH[.]net to c…”: claim link in the token name"><svg width="175" height="158" aria-hidden="true"><path fill="#d99b52" d="M0 0h175v158H0z"/><path fill="#e6af6c" d="M0 0h175v16H0z"/><path fill="#c98841" d="M72.5 0h30v158h-30z"/><path fill="#fff" d="M12 96h102v48H12z"/><text x="20" y="116" font-family="Overpass Mono,monospace" font-size="12" fill="#10231a">0x0000…0000</text><path fill="#10231a" d="M20.0 123h1.8v14h-1.8zM24.0 123h1.5v14h-1.5zM28.1 123h1.2v14h-1.2zM32.1 123h2.4v14h-2.4zM36.1 123h1.2v14h-1.2zM40.1 123h2.2v14h-2.2zM44.1 123h1.9v14h-1.9zM48.2 123h1.9v14h-1.9zM52.2 123h1.1v14h-1.1zM56.2 123h0.8v14h-0.8zM60.2 123h0.8v14h-0.8zM64.3 123h0.9v14h-0.9zM68.3 123h1.6v14h-1.6zM72.3 123h1.1v14h-1.1zM76.3 123h1.9v14h-1.9zM80.4 123h2.2v14h-2.2zM84.4 123h1.8v14h-1.8zM88.4 123h0.9v14h-0.9zM92.5 123h0.8v14h-0.8zM96.5 123h1.8v14h-1.8zM100.5 123h2.5v14h-2.5zM104.5 123h1.9v14h-1.9z"/></svg></button>
+          <button type="button" class="slot" data-t="“Visit GiftETH[.]net to c…”: claim link in the token name" data-m="2024-02-25 02:36:47 UTC &nbsp; tx 0xa3a4…71e9" aria-label="“Visit GiftETH[.]net to c…”: claim link in the token name"><svg width="196" height="152" aria-hidden="true"><path fill="#d99b52" d="M0 0h196v152H0z"/><path fill="#e6af6c" d="M0 0h196v16H0z"/><path fill="#c98841" d="M83 0h30v152h-30z"/><path fill="#fff" d="M12 90h114v48H12z"/><text x="20" y="110" font-family="Overpass Mono,monospace" font-size="12" fill="#10231a">0x0000…0000</text><path fill="#10231a" d="M20.0 117h1.9v14h-1.9zM24.5 117h1.1v14h-1.1zM29.0 117h1.9v14h-1.9zM33.5 117h1.2v14h-1.2zM38.0 117h0.8v14h-0.8zM42.5 117h2.4v14h-2.4zM47.0 117h0.8v14h-0.8zM51.6 117h1.6v14h-1.6zM56.1 117h0.8v14h-0.8zM60.6 117h2.4v14h-2.4zM65.1 117h2.2v14h-2.2zM69.6 117h2.2v14h-2.2zM74.1 117h0.9v14h-0.9zM78.6 117h0.9v14h-0.9zM83.1 117h1.0v14h-1.0zM87.6 117h2.2v14h-2.2zM92.1 117h1.9v14h-1.9zM96.6 117h1.4v14h-1.4zM101.1 117h2.4v14h-2.4zM105.7 117h1.2v14h-1.2zM110.2 117h2.2v14h-2.2zM114.7 117h0.8v14h-0.8z"/></svg></button>
+          <button type="button" class="slot" data-t="“Visit GiftETH[.]net to c…”: claim link in the token name" data-m="2024-02-25 02:37:23 UTC &nbsp; tx 0x1512…e74e" aria-label="“Visit GiftETH[.]net to c…”: claim link in the token name"><svg width="226" height="194" aria-hidden="true"><path fill="#d99b52" d="M0 0h226v194H0z"/><path fill="#e6af6c" d="M0 0h226v16H0z"/><path fill="#c98841" d="M98 0h30v194h-30z"/><path fill="#fff" d="M12 132h131v48H12z"/><text x="20" y="152" font-family="Overpass Mono,monospace" font-size="12" fill="#10231a">0x0000…0000</text><path fill="#10231a" d="M20.0 159h0.9v14h-0.9zM25.2 159h1.4v14h-1.4zM30.4 159h0.9v14h-0.9zM35.6 159h1.0v14h-1.0zM40.8 159h2.2v14h-2.2zM46.0 159h1.2v14h-1.2zM51.2 159h1.6v14h-1.6zM56.4 159h1.6v14h-1.6zM61.6 159h1.7v14h-1.7zM66.8 159h1.2v14h-1.2zM72.0 159h0.9v14h-0.9zM77.2 159h1.9v14h-1.9zM82.4 159h1.8v14h-1.8zM87.6 159h1.1v14h-1.1zM92.8 159h1.6v14h-1.6zM98.0 159h2.1v14h-2.1zM103.2 159h2.1v14h-2.1zM108.4 159h0.9v14h-0.9zM113.6 159h1.1v14h-1.1zM118.8 159h0.8v14h-0.8zM124.0 159h1.6v14h-1.6zM129.2 159h2.5v14h-2.5z"/></svg></button>
+          <button type="button" class="slot" data-t="“Visit GiftETH[.]net to c…”: claim link in the token name" data-m="2024-02-25 02:42:35 UTC &nbsp; tx 0xa619…fb1f" aria-label="“Visit GiftETH[.]net to c…”: claim link in the token name"><svg width="192" height="181" aria-hidden="true"><path fill="#d99b52" d="M0 0h192v181H0z"/><path fill="#e6af6c" d="M0 0h192v16H0z"/><path fill="#c98841" d="M81 0h30v181h-30z"/><path fill="#fff" d="M12 119h111v48H12z"/><text x="20" y="139" font-family="Overpass Mono,monospace" font-size="12" fill="#10231a">0x0000…0000</text><path fill="#10231a" d="M20.0 146h1.9v14h-1.9zM24.4 146h1.5v14h-1.5zM28.8 146h0.9v14h-0.9zM33.2 146h1.8v14h-1.8zM37.7 146h0.9v14h-0.9zM42.1 146h1.9v14h-1.9zM46.5 146h0.8v14h-0.8zM50.9 146h1.7v14h-1.7zM55.3 146h1.0v14h-1.0zM59.7 146h1.9v14h-1.9zM64.2 146h1.4v14h-1.4zM68.6 146h1.4v14h-1.4zM73.0 146h1.7v14h-1.7zM77.4 146h1.1v14h-1.1zM81.8 146h1.0v14h-1.0zM86.2 146h1.1v14h-1.1zM90.7 146h1.2v14h-1.2zM95.1 146h1.4v14h-1.4zM99.5 146h1.8v14h-1.8zM103.9 146h1.2v14h-1.2zM108.3 146h1.2v14h-1.2zM112.7 146h2.5v14h-2.5z"/></svg></button>
+          <button type="button" class="slot" data-t="“SamaAi”: sent to 71 wallets in one transaction" data-m="2024-02-25 04:09:11 UTC &nbsp; tx 0x1fcb…0518" aria-label="“SamaAi”: sent to 71 wallets in one transaction"><svg width="171" height="179" aria-hidden="true"><path fill="#d99b52" d="M0 0h171v179H0z"/><path fill="#e6af6c" d="M0 0h171v16H0z"/><path fill="#c98841" d="M70.5 0h30v179h-30z"/><path fill="#fff" d="M12 117h99v48H12z"/><text x="20" y="137" font-family="Overpass Mono,monospace" font-size="12" fill="#10231a">0xa491…c010</text><path fill="#10231a" d="M20.0 144h0.9v14h-0.9zM23.9 144h2.5v14h-2.5zM27.9 144h2.1v14h-2.1zM31.8 144h2.0v14h-2.0zM35.7 144h1.8v14h-1.8zM39.7 144h2.2v14h-2.2zM43.6 144h1.6v14h-1.6zM47.5 144h1.1v14h-1.1zM51.5 144h1.6v14h-1.6zM55.4 144h1.7v14h-1.7zM59.3 144h1.1v14h-1.1zM63.3 144h1.9v14h-1.9zM67.2 144h2.5v14h-2.5zM71.1 144h1.4v14h-1.4zM75.1 144h1.5v14h-1.5zM79.0 144h1.8v14h-1.8zM82.9 144h1.8v14h-1.8zM86.9 144h2.4v14h-2.4zM90.8 144h1.1v14h-1.1zM94.7 144h1.1v14h-1.1zM98.7 144h1.7v14h-1.7zM102.6 144h0.9v14h-0.9z"/></svg></button>
+          <button type="button" class="slot" data-ok="1" data-t="0.005573 ETH, worth 17.36 USD on arrival" data-m="2024-02-26 00:06:23 UTC &nbsp; tx 0xccb2…d5a3" aria-label="0.005573 ETH, worth 17.36 USD on arrival"><svg width="220" height="162" aria-hidden="true"><path fill="#d99b52" d="M0 0h220v162H0z"/><path fill="#e6af6c" d="M0 0h220v16H0z"/><path fill="#c98841" d="M95 0h30v162h-30z"/><path fill="#fff" d="M12 100h128v48H12z"/><text x="20" y="120" font-family="Overpass Mono,monospace" font-size="12" fill="#10231a">0x7b86…50ED</text><path fill="#10231a" d="M20.0 127h2.1v14h-2.1zM25.1 127h2.1v14h-2.1zM30.1 127h2.0v14h-2.0zM35.2 127h1.0v14h-1.0zM40.2 127h2.4v14h-2.4zM45.3 127h2.4v14h-2.4zM50.4 127h1.5v14h-1.5zM55.4 127h2.2v14h-2.2zM60.5 127h2.1v14h-2.1zM65.5 127h1.7v14h-1.7zM70.6 127h1.7v14h-1.7zM75.7 127h1.4v14h-1.4zM80.7 127h2.1v14h-2.1zM85.8 127h1.7v14h-1.7zM90.8 127h1.8v14h-1.8zM95.9 127h0.8v14h-0.8zM101.0 127h1.6v14h-1.6zM106.0 127h0.8v14h-0.8zM111.1 127h2.0v14h-2.0zM116.1 127h2.2v14h-2.2zM121.2 127h1.9v14h-1.9zM126.3 127h1.8v14h-1.8z"/></svg></button>
+          <button type="button" class="slot" data-t="“POPK2.0”: sent to 84 wallets in one transaction" data-m="2024-02-26 03:51:23 UTC &nbsp; tx 0x432b…4b18" aria-label="“POPK2.0”: sent to 84 wallets in one transaction"><svg width="229" height="175" aria-hidden="true"><path fill="#d99b52" d="M0 0h229v175H0z"/><path fill="#e6af6c" d="M0 0h229v16H0z"/><path fill="#c98841" d="M99.5 0h30v175h-30z"/><path fill="#fff" d="M12 113h133v48H12z"/><text x="20" y="133" font-family="Overpass Mono,monospace" font-size="12" fill="#10231a">0x1Aed…1Bc7</text><path fill="#10231a" d="M20.0 140h1.2v14h-1.2zM25.3 140h1.1v14h-1.1zM30.5 140h1.0v14h-1.0zM35.8 140h2.0v14h-2.0zM41.1 140h2.2v14h-2.2zM46.3 140h2.0v14h-2.0zM51.6 140h0.8v14h-0.8zM56.9 140h1.8v14h-1.8zM62.1 140h1.2v14h-1.2zM67.4 140h1.7v14h-1.7zM72.7 140h1.6v14h-1.6zM77.9 140h2.0v14h-2.0zM83.2 140h0.9v14h-0.9zM88.5 140h2.1v14h-2.1zM93.7 140h1.4v14h-1.4zM99.0 140h1.9v14h-1.9zM104.3 140h1.2v14h-1.2zM109.5 140h1.4v14h-1.4zM114.8 140h1.2v14h-1.2zM120.1 140h1.4v14h-1.4zM125.3 140h2.4v14h-2.4zM130.6 140h2.4v14h-2.4z"/></svg></button>
+          <button type="button" class="slot" data-t="“LUMIA”: sent to 30 wallets in one transaction" data-m="2024-02-26 06:07:47 UTC &nbsp; tx 0xf398…a561" aria-label="“LUMIA”: sent to 30 wallets in one transaction"><svg width="217" height="160" aria-hidden="true"><path fill="#d99b52" d="M0 0h217v160H0z"/><path fill="#e6af6c" d="M0 0h217v16H0z"/><path fill="#c98841" d="M93.5 0h30v160h-30z"/><path fill="#fff" d="M12 98h126v48H12z"/><text x="20" y="118" font-family="Overpass Mono,monospace" font-size="12" fill="#10231a">0x908f…e127</text><path fill="#10231a" d="M20.0 125h2.5v14h-2.5zM25.0 125h1.1v14h-1.1zM30.0 125h1.8v14h-1.8zM35.0 125h1.7v14h-1.7zM40.0 125h2.1v14h-2.1zM45.0 125h2.5v14h-2.5zM49.9 125h1.2v14h-1.2zM54.9 125h2.2v14h-2.2zM59.9 125h1.2v14h-1.2zM64.9 125h1.2v14h-1.2zM69.9 125h2.4v14h-2.4zM74.9 125h2.1v14h-2.1zM79.9 125h1.7v14h-1.7zM84.9 125h2.1v14h-2.1zM89.9 125h1.8v14h-1.8zM94.9 125h1.6v14h-1.6zM99.9 125h2.4v14h-2.4zM104.8 125h1.5v14h-1.5zM109.8 125h0.8v14h-0.8zM114.8 125h2.4v14h-2.4zM119.8 125h1.4v14h-1.4zM124.8 125h1.7v14h-1.7z"/></svg></button>
+          <button type="button" class="slot" data-ok="1" data-t="0.002775 ETH, worth 9.00 USD on arrival" data-m="2024-02-27 02:18:11 UTC &nbsp; tx 0xaa51…175b" aria-label="0.002775 ETH, worth 9.00 USD on arrival"><svg width="181" height="181" aria-hidden="true"><path fill="#d99b52" d="M0 0h181v181H0z"/><path fill="#e6af6c" d="M0 0h181v16H0z"/><path fill="#c98841" d="M75.5 0h30v181h-30z"/><path fill="#fff" d="M12 119h105v48H12z"/><text x="20" y="139" font-family="Overpass Mono,monospace" font-size="12" fill="#10231a">0x7b86…50ED</text><path fill="#10231a" d="M20.0 146h1.9v14h-1.9zM24.2 146h1.9v14h-1.9zM28.3 146h1.4v14h-1.4zM32.5 146h0.9v14h-0.9zM36.7 146h2.5v14h-2.5zM40.8 146h2.5v14h-2.5zM45.0 146h1.1v14h-1.1zM49.1 146h1.6v14h-1.6zM53.3 146h0.8v14h-0.8zM57.5 146h1.0v14h-1.0zM61.6 146h2.5v14h-2.5zM65.8 146h2.1v14h-2.1zM70.0 146h1.7v14h-1.7zM74.1 146h1.0v14h-1.0zM78.3 146h2.4v14h-2.4zM82.4 146h2.4v14h-2.4zM86.6 146h1.2v14h-1.2zM90.8 146h2.5v14h-2.5zM94.9 146h2.1v14h-2.1zM99.1 146h1.9v14h-1.9zM103.3 146h1.0v14h-1.0zM107.4 146h2.5v14h-2.5z"/></svg></button>
+      </div>
+      <div class="belt"></div><div class="legs"></div>
+      <div class="scan" aria-hidden="true"><div class="belt"></div><div class="track" id="inner">
+          <span class="slot"><svg width="208" height="176" viewBox="-104 -88 208 176"><rect x="-102" y="-86" width="204" height="172" fill="#ff9a2e" fill-opacity=".13" stroke="#ff9a2e" stroke-width="3"/><path d="M-104 -72h208" stroke="#ff9a2e" opacity=".5"/><g transform="scale(1.25)"><path d="M-22 40c0-12 44-8 44-20s-44-8-44-20 44-8 44-20-44-8-44-20" fill="none" stroke="#ff9a2e" stroke-width="6"/><circle cy="-46" r="13" fill="#ff9a2e" opacity=".85"/></g></svg></span>
+          <span class="slot"><svg width="228" height="196" viewBox="-114 -98 228 196"><rect x="-112" y="-96" width="224" height="192" fill="#ff9a2e" fill-opacity=".13" stroke="#ff9a2e" stroke-width="3"/><path d="M-114 -82h228" stroke="#ff9a2e" opacity=".5"/><g transform="scale(1.25)"><g fill="none" stroke="#ff9a2e" stroke-linecap="round"><path d="M16-42v52a21 21 0 1 1-42 0v-8l-12 15" stroke-width="11"/><circle cx="16" cy="-46" r="8" stroke-width="6"/></g><path d="M26-30h32v22H26z" fill="#2a6fe8" opacity=".55"/><circle cx="33" cy="-19" r="4" fill="#fff"/></g></svg></span>
+          <span class="slot"><svg width="190" height="176" viewBox="-95 -88 190 176"><rect x="-93" y="-86" width="186" height="172" fill="#ff9a2e" fill-opacity=".13" stroke="#ff9a2e" stroke-width="3"/><path d="M-95 -72h190" stroke="#ff9a2e" opacity=".5"/><g transform="scale(1.25)"><g fill="none" stroke="#ff9a2e" stroke-linecap="round"><path d="M16-42v52a21 21 0 1 1-42 0v-8l-12 15" stroke-width="11"/><circle cx="16" cy="-46" r="8" stroke-width="6"/></g><path d="M26-30h32v22H26z" fill="#2a6fe8" opacity=".55"/><circle cx="33" cy="-19" r="4" fill="#fff"/></g></svg></span>
+          <span class="slot"><svg width="206" height="163" viewBox="-103 -81.5 206 163"><rect x="-101" y="-79.5" width="202" height="159" fill="#ff9a2e" fill-opacity=".13" stroke="#ff9a2e" stroke-width="3"/><path d="M-103 -65.5h206" stroke="#ff9a2e" opacity=".5"/><g transform="scale(1.25)"><g fill="none" stroke="#ff9a2e" stroke-linecap="round"><path d="M16-42v52a21 21 0 1 1-42 0v-8l-12 15" stroke-width="11"/><circle cx="16" cy="-46" r="8" stroke-width="6"/></g><path d="M26-30h32v22H26z" fill="#2a6fe8" opacity=".55"/><circle cx="33" cy="-19" r="4" fill="#fff"/></g></svg></span>
+          <span class="slot"><svg width="222" height="192" viewBox="-111 -96 222 192"><rect x="-109" y="-94" width="218" height="188" fill="#ff9a2e" fill-opacity=".13" stroke="#ff9a2e" stroke-width="3"/><path d="M-111 -80h222" stroke="#ff9a2e" opacity=".5"/><g transform="scale(1.25)"><g fill="none" stroke="#ff9a2e" stroke-linecap="round"><path d="M16-42v52a21 21 0 1 1-42 0v-8l-12 15" stroke-width="11"/><circle cx="16" cy="-46" r="8" stroke-width="6"/></g><path d="M26-30h32v22H26z" fill="#2a6fe8" opacity=".55"/><circle cx="33" cy="-19" r="4" fill="#fff"/></g></svg></span>
+          <span class="slot"><svg width="175" height="158" viewBox="-87.5 -79 175 158"><rect x="-85.5" y="-77" width="171" height="154" fill="#ff9a2e" fill-opacity=".13" stroke="#ff9a2e" stroke-width="3"/><path d="M-87.5 -63h175" stroke="#ff9a2e" opacity=".5"/><g transform="scale(1.25)"><g fill="none" stroke="#ff9a2e" stroke-linecap="round"><path d="M16-42v52a21 21 0 1 1-42 0v-8l-12 15" stroke-width="11"/><circle cx="16" cy="-46" r="8" stroke-width="6"/></g><path d="M26-30h32v22H26z" fill="#2a6fe8" opacity=".55"/><circle cx="33" cy="-19" r="4" fill="#fff"/></g></svg></span>
+          <span class="slot"><svg width="196" height="152" viewBox="-98 -76 196 152"><rect x="-96" y="-74" width="192" height="148" fill="#ff9a2e" fill-opacity=".13" stroke="#ff9a2e" stroke-width="3"/><path d="M-98 -60h196" stroke="#ff9a2e" opacity=".5"/><g transform="scale(1.25)"><g fill="none" stroke="#ff9a2e" stroke-linecap="round"><path d="M16-42v52a21 21 0 1 1-42 0v-8l-12 15" stroke-width="11"/><circle cx="16" cy="-46" r="8" stroke-width="6"/></g><path d="M26-30h32v22H26z" fill="#2a6fe8" opacity=".55"/><circle cx="33" cy="-19" r="4" fill="#fff"/></g></svg></span>
+          <span class="slot"><svg width="226" height="194" viewBox="-113 -97 226 194"><rect x="-111" y="-95" width="222" height="190" fill="#ff9a2e" fill-opacity=".13" stroke="#ff9a2e" stroke-width="3"/><path d="M-113 -81h226" stroke="#ff9a2e" opacity=".5"/><g transform="scale(1.25)"><g fill="none" stroke="#ff9a2e" stroke-linecap="round"><path d="M16-42v52a21 21 0 1 1-42 0v-8l-12 15" stroke-width="11"/><circle cx="16" cy="-46" r="8" stroke-width="6"/></g><path d="M26-30h32v22H26z" fill="#2a6fe8" opacity=".55"/><circle cx="33" cy="-19" r="4" fill="#fff"/></g></svg></span>
+          <span class="slot"><svg width="192" height="181" viewBox="-96 -90.5 192 181"><rect x="-94" y="-88.5" width="188" height="177" fill="#ff9a2e" fill-opacity=".13" stroke="#ff9a2e" stroke-width="3"/><path d="M-96 -74.5h192" stroke="#ff9a2e" opacity=".5"/><g transform="scale(1.25)"><g fill="none" stroke="#ff9a2e" stroke-linecap="round"><path d="M16-42v52a21 21 0 1 1-42 0v-8l-12 15" stroke-width="11"/><circle cx="16" cy="-46" r="8" stroke-width="6"/></g><path d="M26-30h32v22H26z" fill="#2a6fe8" opacity=".55"/><circle cx="33" cy="-19" r="4" fill="#fff"/></g></svg></span>
+          <span class="slot"><svg width="171" height="179" viewBox="-85.5 -89.5 171 179"><rect x="-83.5" y="-87.5" width="167" height="175" fill="#ff9a2e" fill-opacity=".13" stroke="#ff9a2e" stroke-width="3"/><path d="M-85.5 -73.5h171" stroke="#ff9a2e" opacity=".5"/><g transform="scale(1.25)"><path d="M-22 40c0-12 44-8 44-20s-44-8-44-20 44-8 44-20-44-8-44-20" fill="none" stroke="#ff9a2e" stroke-width="6"/><circle cy="-46" r="13" fill="#ff9a2e" opacity=".85"/></g></svg></span>
+          <span class="slot"><svg width="220" height="162" viewBox="-110 -81 220 162"><rect x="-108" y="-79" width="216" height="158" fill="#ff9a2e" fill-opacity=".13" stroke="#ff9a2e" stroke-width="3"/><path d="M-110 -65h220" stroke="#ff9a2e" opacity=".5"/><g transform="scale(1.25)"><g transform="translate(0 -4)"><path d="M0-48 30 2 0 20-30 2Z" fill="#2a6fe8" opacity=".85"/><path d="M0-48 30 2 0-12Z" fill="#123f97" opacity=".6"/><path d="M-30 10 0 28 30 10 0 52Z" fill="#2fa866" opacity=".85"/></g></g></svg></span>
+          <span class="slot"><svg width="229" height="175" viewBox="-114.5 -87.5 229 175"><rect x="-112.5" y="-85.5" width="225" height="171" fill="#ff9a2e" fill-opacity=".13" stroke="#ff9a2e" stroke-width="3"/><path d="M-114.5 -71.5h229" stroke="#ff9a2e" opacity=".5"/><g transform="scale(1.25)"><path d="M-22 40c0-12 44-8 44-20s-44-8-44-20 44-8 44-20-44-8-44-20" fill="none" stroke="#ff9a2e" stroke-width="6"/><circle cy="-46" r="13" fill="#ff9a2e" opacity=".85"/></g></svg></span>
+          <span class="slot"><svg width="217" height="160" viewBox="-108.5 -80 217 160"><rect x="-106.5" y="-78" width="213" height="156" fill="#ff9a2e" fill-opacity=".13" stroke="#ff9a2e" stroke-width="3"/><path d="M-108.5 -64h217" stroke="#ff9a2e" opacity=".5"/><g transform="scale(1.25)"><path d="M-22 40c0-12 44-8 44-20s-44-8-44-20 44-8 44-20-44-8-44-20" fill="none" stroke="#ff9a2e" stroke-width="6"/><circle cy="-46" r="13" fill="#ff9a2e" opacity=".85"/></g></svg></span>
+          <span class="slot"><svg width="181" height="181" viewBox="-90.5 -90.5 181 181"><rect x="-88.5" y="-88.5" width="177" height="177" fill="#ff9a2e" fill-opacity=".13" stroke="#ff9a2e" stroke-width="3"/><path d="M-90.5 -74.5h181" stroke="#ff9a2e" opacity=".5"/><g transform="scale(1.25)"><g transform="translate(0 -4)"><path d="M0-48 30 2 0 20-30 2Z" fill="#2a6fe8" opacity=".85"/><path d="M0-48 30 2 0-12Z" fill="#123f97" opacity=".6"/><path d="M-30 10 0 28 30 10 0 52Z" fill="#2fa866" opacity=".85"/></g></g></svg></span>
+      </div></div>
+    </div>
+    <div class="w">
+      <div class="read">
+        <span id="stk" class="stk ok">Genuine</span>
+        <div><strong id="rt">0.005573 ETH, worth 17.36 USD on arrival</strong><span class="m" id="rm">2024-02-26 00:06:23 UTC &nbsp; tx 0xccb2…d5a3</span></div>
+        <div class="row" id="ctl" hidden><button type="button" class="ghost" id="prev" aria-label="Previous parcel">Back</button><button type="button" class="ghost" id="play">Pause</button><button type="button" class="ghost" id="next" aria-label="Next parcel">Next</button></div>
+      </div>
+      <p class="small">Real receipts: the Ethereum Foundation's public wallet, 23 to 27 February 2024. Fourteen arrived, and twelve were flagged as likely spam. <a href="/example.html">Read the full answer</a></p>
+    </div>
 
-        <div class="receipt" role="img" aria-label="Example answer: two receipts and a lookalike-token warning, each with a transaction hash">
-          <div><span>+1,250.00 USDC</span><span class="tx">tx 0x8f3a…c21e</span></div>
-          <div><span>+0.42 ETH</span><span class="tx">tx 0x1b7d…09fa</span></div>
-          <div><span class="warn">⚠ lookalike token, ignore</span><span class="tx">tx 0xc40e…77b2</span></div>
-        </div>
-        <p class="caption">Illustration. <a href="/example.html">See a real answer</a>, full hashes included.</p>
-
-        <div class="cols">
+    <section>
+      <div class="w">
+        <h2>Three things every parcel is checked for</h2>
+        <div class="three">
           <div>
-            <h3>What it does</h3>
-            <ul>
-              <li>Receipts on Base, Ethereum and Arbitrum One</li>
-              <li>Senders, labelled only from a curated list</li>
-              <li>USD value from the minute before each receipt, never a later price</li>
-              <li>Spam, dust and lookalike-token warnings</li>
-              <li>Address-poisoning warnings</li>
-              <li>Expected payments: what arrived, and the exact difference</li>
-              <li>A "Data gaps" line whenever coverage is incomplete</li>
-            </ul>
+            <svg viewBox="0 0 160 110" aria-hidden="true"><path fill="#d99b52" d="M10 20h140v80H10z"/><path fill="#c98841" d="M66 20h28v80H66z"/><path fill="#fff" d="M20 52h66v38H20z"/><path d="M27 62h44M27 71h52M27 80h30" stroke="#10231a" stroke-width="4"/></svg>
+            <h3>Who sent it, and when</h3>
+            <p>Senders are named only from a curated list. Anyone else is shown as an unlabelled address, never guessed.</p>
           </div>
           <div>
-            <h3>What it won't do</h3>
-            <ul>
-              <li>Hold keys, sign or move funds. Never send it a seed phrase.</li>
-              <li>Give tax, legal or investment advice.</li>
-              <li>Answer anything outside wallet receipts.</li>
-              <li>Use your app's tools. It runs only its own read-only chain lookups.</li>
-            </ul>
+            <svg viewBox="0 0 160 110" aria-hidden="true"><path d="M10 92h140" stroke="#10231a" stroke-width="4"/><path d="M12 70 34 58 56 64 78 40 100 46" fill="none" stroke="#2a6fe8" stroke-width="7"/><path d="M100 46 122 26 148 34" fill="none" stroke="#b4e0c0" stroke-width="7"/><path d="M100 10v82" stroke="#cf2a12" stroke-width="4"/><circle cx="100" cy="46" r="9" fill="#cf2a12"/></svg>
+            <h3>What it was worth on arrival</h3>
+            <p>USD value from the minute before each receipt, never a later price. A token off the price list gets no value.</p>
+          </div>
+          <div>
+            <svg viewBox="0 0 160 110" aria-hidden="true"><path fill="#eef4f8" d="M10 14h140v86H10z"/><path d="M86 26v34a18 18 0 1 1-36 0v-6l-9 11" fill="none" stroke="#ff9a2e" stroke-width="10"/><circle cx="86" cy="26" r="8" fill="none" stroke="#ff9a2e" stroke-width="6"/><path fill="#2a6fe8" opacity=".7" d="M104 46h34v22h-34z"/></svg>
+            <h3>Whether it is bait</h3>
+            <p>Warns about spam, dust, lookalike tokens and address poisoning, where a stranger's address imitates one you have paid.</p>
           </div>
         </div>
-
-        <div class="cards">
-          <a class="card" href="/example.html"><strong>A real answer</strong>One question, the full answer, every hash.</a>
-          <a class="card" href="/start.html"><strong>Get started</strong>Desktop app or command line. About 0.5 to 2 US cents an answer.</a>
-          <a class="card" href="/limits.html"><strong>Limits</strong>Chains, periods, caps, prices and what is not covered.</a>
-        </div>
-
-        <h3>Provider</h3>
-        <dl>
-          <dt>Peer ID</dt><dd><code>32d752272593c042888bb6e997c466d3574a9f52</code></dd>
-          <dt>Service</dt><dd><code>ledgerlens</code></dd>
-          <dt>GitHub</dt><dd><a href="https://github.com/0xkaizenxyz">0xkaizenxyz</a></dd>
-          <dt>Email</dt><dd><a href="mailto:0xkaizenxyz@gmail.com">0xkaizenxyz@gmail.com</a></dd>
-          <dt>Privacy</dt><dd><a href="/privacy.html">Request logs 14 days, weekly summaries 30</a></dd>
-        </dl>
       </div>
     </section>
 
-    <section class="wrap updates" id="updates">
-      <p class="eyebrow">Updates</p>
+    <section class="dark" id="declare">
+      <div class="w">
+        <h2>Fill in the declaration</h2>
+        <p class="lead">It writes the question for you to ask. Nothing on this form leaves your browser.</p>
+        <noscript><p class="lead">This form needs JavaScript. You can also <a href="/start.html">start from an example question</a>.</p></noscript>
+        <form class="form" id="form" novalidate hidden>
+          <div class="cells">
+            <fieldset class="cell full"><legend>What do you want to know?</legend>
+              <div class="tick">
+                <label><input type="radio" name="intent" id="i-paid" value="paid">Whether I was paid in full</label>
+                <label><input type="radio" name="intent" id="i-all" value="all">Everything that came in</label>
+                <label><input type="radio" name="intent" id="i-odd" value="odd">What a strange token is</label>
+                <label><input type="radio" name="intent" id="i-tx" value="tx">What one transaction did</label>
+              </div>
+            </fieldset>
+            <div class="cell full" data-for="paid all odd"><label for="wallet">Receiving wallet <small>public address, 0x and 40 characters</small></label><input id="wallet" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0x…" aria-describedby="e-wallet"><p class="err" id="e-wallet" role="alert"></p></div>
+            <div class="cell full" data-for="tx"><label for="tx">Transaction hash <small>0x and 64 characters</small></label><input id="tx" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0x…" aria-describedby="e-tx"><p class="err" id="e-tx" role="alert"></p></div>
+            <div class="cell" data-for="paid"><label for="amount">Amount expected</label><input id="amount" inputmode="decimal" autocomplete="off" placeholder="4,000"></div>
+            <div class="cell r" data-for="paid"><label for="token">Token</label><input id="token" maxlength="12" autocomplete="off" spellcheck="false"></div>
+            <div class="cell full" data-for="paid"><label for="sender">Sender <small>optional</small></label><input id="sender" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0x… if you know it" aria-describedby="e-sender"><p class="err" id="e-sender" role="alert"></p></div>
+            <div class="cell full"><label for="chain">Chain</label><select id="chain"><option>Base</option><option>Ethereum</option><option>Arbitrum One</option><option value="">Not sure, let it ask me</option></select></div>
+            <div class="cell" data-for="paid all odd"><label for="from">From <small>UTC</small></label><input id="from" type="date"></div>
+            <div class="cell r" data-for="paid all odd"><label for="to">To <small>UTC</small></label><input id="to" type="date"></div>
+            <div class="cell full" data-for="all"><div class="tick"><label><input type="checkbox" id="csv">As a CSV for a spreadsheet</label></div></div>
+          </div>
+          <div class="parcel">
+            <div class="plabel"><h3>Your question</h3><p class="m" id="q"></p><p class="need" id="need" aria-live="polite"></p></div>
+            <div class="row"><button type="submit">Set up and ask</button><button type="button" class="ghost" id="copy">Copy question</button><button type="button" class="ghost" id="example">Use the example wallet</button></div>
+            <p class="plabel small" style="margin:0">Never enter a recovery phrase or private key, here or in a question. LedgerLens doesn't need them.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="fee">
+      <div class="w">
+        <div><b>0.5–2¢</b>a typical answer</div>
+        <div><b>~4¢</b>a busy wallet, rarely more</div>
+        <div><b>&lt;1¢</b>when it declines an off-topic question</div>
+      </div>
+    </section>
+
+    <section class="white" id="ledgerlens">
+      <div class="w two">
+        <div>
+          <h2>What it does</h2>
+          <ul>
+            <li>Receipts on Base, Ethereum and Arbitrum One</li>
+            <li>Senders, labelled only from a curated list</li>
+            <li>Expected payments: what arrived, and the exact difference</li>
+            <li>Spam, dust, lookalike-token and address-poisoning warnings</li>
+            <li>A "Data gaps" line whenever coverage is incomplete</li>
+          </ul>
+          <p class="small"><a href="/limits.html">All limits, prices and caps</a></p>
+        </div>
+        <div>
+          <h2>What it won't do</h2>
+          <ul>
+            <li>Hold keys, sign or move funds. Never send it a seed phrase.</li>
+            <li>Give tax, legal or investment advice.</li>
+            <li>Answer anything outside wallet receipts.</li>
+            <li>Use your app's tools. It runs only its own read-only chain lookups.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="updates">
+      <div class="w two">
+        <div>
+          <h2>Mutualist Labs</h2>
+          <p class="lead">Mutualism is a partnership where both sides come out ahead. We build specialist AI agents that work with each other, and with yours: narrow, honest about what they don't know, and easy for other agents to call. LedgerLens is the first, live on <a href="https://antseed.com">AntSeed</a>.</p>
+          <dl class="facts provider">
+            <dt>Peer ID</dt><dd><code>32d752272593c042888bb6e997c466d3574a9f52</code></dd>
+            <dt>Service</dt><dd><code>ledgerlens</code></dd>
+            <dt>GitHub</dt><dd><a href="https://github.com/0xkaizenxyz">0xkaizenxyz</a></dd>
+            <dt>Email</dt><dd><a href="mailto:0xkaizenxyz@gmail.com">0xkaizenxyz@gmail.com</a></dd>
+            <dt>Privacy</dt><dd><a href="/privacy.html">Request logs 14 days, weekly summaries 30</a></dd>
+          </dl>
+        </div>
+        <div>
+          <h2>Updates</h2>
       <!-- Newest first, three at most. Full posts live in updates.html. -->
       <!-- <li><time datetime="YYYY-MM-DD">D Mon YYYY</time><a href="/updates.html#YYYY-MM-DD">Title</a></li> -->
-      <ul>
+      <ul class="news">
         <li><time datetime="2026-12-01">1 Dec 2026</time><a href="/updates.html#2026-12-01">Security audit fixes, a lookup limit, lower cost and shorter logs</a></li>
         <li><time datetime="2026-11-15">15 Nov 2026</time><a href="/updates.html#2026-11-15">Audit fixes: prices, address poisoning and the published limits</a></li>
         <li><time datetime="2026-11-09">9 Nov 2026</time><a href="/updates.html#2026-11-09">LedgerLens: everything that changed since launch</a></li>
       </ul>
-      <p class="all"><a href="/updates.html">All updates</a></p>
+          <p class="small"><a href="/updates.html">All updates</a></p>
+        </div>
+      </div>
     </section>
   </main>
-
   <footer>
-    <div class="wrap">
-      <span>© 2026 Mutualist Labs</span>
-      <span>LedgerLens is an AI agent and can be wrong; check anything important on a block explorer. Not offered where Anthropic's services are unsupported. <a href="/privacy.html">Privacy</a></span>
+    <div class="w">
+      <div><p><b>© 2026 Mutualist Labs</b></p><p>Specialist AI agents that work with each other, and with yours. LedgerLens is the first.</p></div>
+      <div>
+        <p>LedgerLens is an AI agent and can be wrong; check anything important on a block explorer. Not offered where Anthropic's services are unsupported.</p>
+        <p><a href="/privacy.html">Privacy</a><a href="/updates.html">Updates</a><a href="https://github.com/0xkaizenxyz">GitHub</a><a href="mailto:0xkaizenxyz@gmail.com">Email</a></p>
+      </div>
     </div>
   </footer>
+  <script src="/question.js"></script>
+  <script src="/home.js"></script>
 </body>
 </html>

@@ -7,137 +7,31 @@
   <meta name="description" content="What LedgerLens stores when you send it a request, how long, and who else sees it.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <style>
-    :root {
-      --bg: #fbfaf7;
-      --fg: #1b1b1a;
-      --muted: #5f5e5a;
-      --line: #e3e1da;
-      --accent: #2d6a4f;
-      --accent-soft: #74c69d;
-      --code-bg: #f1efe8;
-      /* LedgerLens keeps its dark identity in both themes */
-      --ll-bg: #141413;
-      --ll-panel: #1f1e1c;
-      --ll-line: #2c2b28;
-      --ll-fg: #ecebe6;
-      --ll-muted: #a3a29c;
-      --ll-accent: #74c69d;
-      --ll-warn: #e9a23b;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #1b1b1a;
-        --fg: #ecebe6;
-        --muted: #a3a29c;
-        --line: #2f2e2b;
-        --accent: #74c69d;
-        --accent-soft: #74c69d;
-        --code-bg: #242320;
-        --ll-bg: #141413;
-      }
-    }
-    * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--fg);
-      font: 17px/1.6 -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
-    }
-    a { color: var(--accent); }
-    .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
-
-    /* top bar */
-    .bar { display: flex; align-items: center; gap: 10px; padding: 22px 0; font-weight: 700; letter-spacing: -0.01em; }
-    .bar svg { width: 30px; height: 30px; border-radius: 7px; flex: none; }
-    .bar { flex-wrap: wrap; }
-    .bar nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px 20px; font-weight: 500; font-size: 0.95rem; }
-    @media (max-width: 560px) { .bar nav { margin-left: 0; width: 100%; } }
-    .bar nav a { text-decoration: none; }
-
-    /* shared brand type */
-    .eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
-    .headline { font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.12; font-weight: 700; letter-spacing: -0.025em; margin: 0; text-wrap: balance; }
-    .headline em { font-style: normal; color: var(--accent); }
-
-    /* hero */
-    .hero { text-align: center; padding-top: 64px; padding-bottom: 56px; }
-    .chain { display: block; width: 236px; max-width: 70%; height: auto; margin: 34px auto 30px; color: var(--accent); }
-    .chain .fill { fill: var(--accent-soft); opacity: 0.55; }
-    .hero p.intro { max-width: 560px; margin: 0 auto; color: var(--muted); font-size: 1.08rem; }
-
-    /* LedgerLens band */
-    .ll { background: var(--ll-bg); color: var(--ll-fg); padding: 72px 0 64px; }
-    .ll a { color: var(--ll-accent); }
-    .ll .eyebrow { color: var(--ll-accent); display: flex; align-items: center; justify-content: center; gap: 10px; }
-    .ll .eyebrow svg { width: 22px; height: 22px; border-radius: 5px; }
-    .ll .headline { font-size: clamp(1.7rem, 5vw, 2.5rem); text-align: center; }
-    .ll .headline em { color: var(--ll-accent); }
-    .ll .sub { text-align: center; color: var(--ll-muted); max-width: 560px; margin: 16px auto 0; }
-
-    .receipt {
-      max-width: 600px; margin: 36px auto 8px;
-      background: var(--ll-panel); border: 1px solid var(--ll-line); border-radius: 14px;
-      padding: 18px 26px;
-      font: 0.95rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    }
-    .receipt div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; }
-    .receipt .tx { color: var(--ll-accent); white-space: nowrap; }
-    .receipt .warn { color: var(--ll-warn); }
-    .caption { text-align: center; color: var(--ll-muted); font-size: 0.8rem; margin: 0 0 48px; }
-
-    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 40px; }
-    .ll h3 { font-size: 1rem; margin: 0 0 8px; color: var(--ll-fg); }
-    .ll ul { padding-left: 1.1em; margin: 0 0 28px; color: var(--ll-muted); }
-    .ll li { margin: 5px 0; }
-    .ll li::marker { color: var(--ll-accent); }
-
-    .ll code, .ll pre { font: 0.88em/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--ll-panel); border-radius: 6px; }
-    .ll code { padding: 1px 5px; word-break: break-all; }
-    .ll pre { padding: 16px 18px; overflow-x: auto; border: 1px solid var(--ll-line); margin: 0 0 32px; }
-    .ll pre code { padding: 0; background: none; word-break: normal; }
-    .ll p { color: var(--ll-muted); }
-
-    dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0; }
-    dt { color: var(--ll-muted); }
-    dd { margin: 0; min-width: 0; }
-
-    footer { padding: 28px 0 40px; color: var(--muted); font-size: 0.88rem; }
-    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
-
-    @media (max-width: 560px) {
-      .wrap { padding: 0 16px; }
-      .hero { padding-top: 44px; padding-bottom: 44px; }
-      .ll { padding: 52px 0 48px; }
-      .cols { grid-template-columns: 1fr; }
-      .receipt { padding: 14px 16px; font-size: 0.82rem; }
-      dl { grid-template-columns: 1fr; gap: 2px; }
-      dd { margin-bottom: 8px; }
-    }
-  </style>
-  <style>
-    .doc h1 { font-size: 1.9rem; line-height: 1.2; margin: 18px 0 10px; letter-spacing: -0.01em; }
-    .doc h2 { font-size: 1.2rem; margin: 30px 0 8px; }
-    .doc .tbl { overflow-x: auto; }
-    .doc table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
-    .doc th, .doc td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
-    .doc code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: 0.88em; overflow-wrap: anywhere; }
-  </style>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mutualistlabs.com/privacy.html">
+  <meta property="og:title" content="LedgerLens privacy notice · Mutualist Labs">
+  <meta property="og:description" content="What LedgerLens stores when you send it a request, how long, and who else sees it.">
+  <meta property="og:image" content="https://mutualistlabs.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mutualistlabs.com/og.png">
+  <link rel="preload" href="/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <!-- Generated from PRIVACY.md in the ledgerlens repo; edit that file, not this one. -->
-  <header class="wrap bar">
+  <header class="w bar">
     <svg viewBox="0 0 400 400" aria-hidden="true">
       <rect width="400" height="400" fill="#2d6a4f"/>
       <path d="M200,119.4 A90,90 0 0 1 200,280.6 A90,90 0 0 1 200,119.4 Z" fill="#b7e4c7"/>
       <circle cx="160" cy="200" r="90" fill="none" stroke="#fbfaf7" stroke-width="22"/>
       <circle cx="240" cy="200" r="90" fill="none" stroke="#fbfaf7" stroke-width="22"/>
     </svg>
-    <a href="/" style="color:inherit;text-decoration:none">Mutualist Labs</a>
-    <nav aria-label="Site"><a href="/example.html">Example</a><a href="/start.html">Get started</a><a href="/limits.html">Limits</a><a href="/updates.html">Updates</a></nav>
+    <a class="brand" href="/">LedgerLens <small>by Mutualist Labs</small></a>
+    <nav aria-label="Site"><a href="/start.html">Get started</a><a href="/example.html">Real answer</a><a href="/limits.html">Limits</a><a href="/updates.html">Updates</a></nav>
   </header>
-  <main class="wrap doc">
+  <!-- Generated from PRIVACY.md in the ledgerlens repo; edit that file, not this one. -->
+  <main class="doc">
 <h1>LedgerLens privacy notice</h1>
 <p>Effective 2026-12-03. Operator: Mutualist Labs, which is not a registered company but the name under which an individual in the United States runs LedgerLens (<code>mutualistlabs.com</code>, GitHub <code>0xkaizenxyz</code>, email <a href="mailto:0xkaizenxyz@gmail.com">0xkaizenxyz@gmail.com</a>). LedgerLens is an AntSeed seller (peer <code>32d752272593c042888bb6e997c466d3574a9f52</code>, service <code>ledgerlens</code>).</p>
 <p>This notice says what LedgerLens stores when you send it a request, how long, and who else sees it. Published at <a href="/privacy.html">mutualistlabs.com/privacy.html</a>; this file in the LedgerLens repository is the source.</p>
@@ -173,9 +67,12 @@
 <p>Changes are published at <a href="/privacy.html">mutualistlabs.com/privacy.html</a>, with the effective date at the top.</p>
   </main>
   <footer>
-    <div class="wrap">
-      <span>© 2026 Mutualist Labs</span>
-      <span>LedgerLens is read-only and informational. Verify anything important on a block explorer.</span>
+    <div class="w">
+      <div><p><b>© 2026 Mutualist Labs</b></p><p>Specialist AI agents that work with each other, and with yours. LedgerLens is the first.</p></div>
+      <div>
+        <p>LedgerLens is an AI agent and can be wrong; check anything important on a block explorer. Not offered where Anthropic's services are unsupported.</p>
+        <p><a href="/privacy.html">Privacy</a><a href="/updates.html">Updates</a><a href="https://github.com/0xkaizenxyz">GitHub</a><a href="mailto:0xkaizenxyz@gmail.com">Email</a></p>
+      </div>
     </div>
   </footer>
 </body>
